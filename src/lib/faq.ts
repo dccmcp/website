@@ -25,4 +25,8 @@ export const homeFaq: FaqItem[] = [
     q: "How is this different from open-source MCP projects?",
     a: "We focus on the operational layer that production pipelines need: policy enforcement, approval gates, checkpointed writes, audit trails, multi-instance control and vendor-version support. Where open-source components are useful, we use and credit them — with a clear separation between our commercial product and any open-source dependency.",
   },
+  {
+    q: "Is DCCMCP meant to replace artists and technical directors?",
+    a: "No, and we design against it. DCCMCP takes on the repetitive, verifiable and reversible work around your craft — batch cleanup, naming, inspection, export prep, monitoring and rollback. Every creative decision, every judgement call and every sign-off before something reaches a production file stays with the person. We build the assistant, not the author.",
+  },
 ];

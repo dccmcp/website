@@ -7,7 +7,7 @@ import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 export const metadata: Metadata = {
   title: "关于我们 — 为生产软件构建 MCP 集成",
   description:
-    "DCCMCP 为创意与工程软件构建生产级 MCP Server 与插件，这里是我们对「Agent 进入真实流水线」这件事的基本立场，以及塑造产品的四条原则。",
+    "DCCMCP 为创意与工程软件构建生产级 MCP Server 与插件，这里是我们对「Agent 进入真实流水线」这件事的基本立场，以及塑造产品的五条原则。",
   alternates: {
     canonical: "/zh/about",
     languages: { en: "/about", "zh-CN": "/zh/about" },
@@ -30,6 +30,10 @@ const principles = [
   {
     title: "软件会更新，我们负责消化",
     body: "宿主软件一直在变。维护版本适配是件不出彩、却必须长期做的事——它正是「演示品」和「工作室敢依赖的系统」之间的差别。",
+  },
+  {
+    title: "Agent 只做辅助，不取代创作者",
+    body: "我们只为工作中重复、可验证、可回退的部分做工具——检查、清理、监控、回退。创作判断、作者身份与最终签字，始终属于人。帮你更快完成作品，和取代你，是两种产品；我们只做前者。",
   },
 ];
 
@@ -66,7 +70,7 @@ export default function ChineseAboutPage() {
       <Section className="border-y border-line/60 bg-ink-deep/40">
         <SectionHeading
           eyebrow="原则"
-          title="四条塑造我们产品的信念"
+          title="五条塑造我们产品的信念"
           description="这些是我们在技术评审里愿意为之辩护的立场，也是某些功能被刻意排除在路线图之外的原因。"
         />
         <StaggerGroup className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line/60 md:grid-cols-2">

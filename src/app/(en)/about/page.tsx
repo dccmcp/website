@@ -28,6 +28,10 @@ const principles = [
     title: "Vendors ship updates; we absorb them",
     body: "Host applications change constantly. Maintaining version support is unglamorous, ongoing work — and it is the difference between a demo and something a studio can rely on.",
   },
+  {
+    title: "Agents assist the craft; they do not replace the maker",
+    body: "We build for the repetitive, verifiable and reversible parts of the job — inspection, cleanup, monitoring, rollback. Creative judgement, authorship and the final sign-off stay with the person. An assistant that finishes your work is not the same product as a generator that replaces it, and we only build the first one.",
+  },
 ];
 
 export default function AboutPage() {
@@ -67,7 +71,7 @@ export default function AboutPage() {
       <Section className="border-y border-line/60 bg-ink-deep/40">
         <SectionHeading
           eyebrow="Principles"
-          title="Four beliefs that shape what we ship"
+          title="Five beliefs that shape what we ship"
           description="These are the positions we would defend in a technical review, and the reasons some features are deliberately not on our roadmap."
         />
         <StaggerGroup className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line/60 md:grid-cols-2">

@@ -13,6 +13,7 @@ import {
   FileCode,
   EyeSlash,
   Robot,
+  Hand,
 } from "@phosphor-icons/react/dist/ssr";
 import { Container, Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
@@ -21,6 +22,7 @@ import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { AgentSession } from "@/components/visuals/agent-session";
 import { featuredIntegrations, integrations, toolCount } from "@/lib/integrations";
 import { agents } from "@/lib/agents";
+import { Stance } from "@/components/sections/stance";
 
 export const metadata: Metadata = {
   title: { absolute: "DCCMCP 官方 — Blender、Rhino、QGIS 与 CAD 的 MCP Server" },
@@ -163,11 +165,15 @@ export default function ChineseHomePage() {
                   </li>
                   <li className="inline-flex items-center gap-1.5">
                     <Cube className="h-4 w-4 text-mint" weight="duotone" />
-                    写操作带检查点
+                    类型化工具契约
                   </li>
                   <li className="inline-flex items-center gap-1.5">
                     <span className="font-mono text-[11px] text-mint">stdio</span>
                     本地传输
+                  </li>
+                  <li className="inline-flex items-center gap-1.5">
+                    <Hand className="h-4 w-4 text-mint" weight="duotone" />
+                    辅助创作，不替代创作
                   </li>
                 </ul>
               </Reveal>
@@ -238,6 +244,9 @@ export default function ChineseHomePage() {
           ))}
         </StaggerGroup>
       </Section>
+
+      {/* 立场：AI 辅助，不替代创作 */}
+      <Stance locale="zh" />
 
       {/* 集成 */}
       <Section className="border-y border-line/60 bg-ink-deep/40">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Cube, Clock } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ShieldCheck, Cube, Clock, Hand } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { Reveal } from "@/components/motion/reveal";
@@ -102,6 +102,10 @@ export function Hero() {
                 <li className="inline-flex items-center gap-1.5">
                   <span className="font-mono text-[11px] text-mint">stdio</span>
                   local transport
+                </li>
+                <li className="inline-flex items-center gap-1.5">
+                  <Hand className="h-4 w-4 text-mint" weight="duotone" />
+                  Assists your craft — never replaces it
                 </li>
               </ul>
             </Reveal>

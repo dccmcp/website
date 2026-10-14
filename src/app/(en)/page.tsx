@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/sections/hero";
 import { Problem } from "@/components/sections/problem";
 import { Solution } from "@/components/sections/solution";
+import { Stance } from "@/components/sections/stance";
 import { IntegrationsGrid } from "@/components/sections/integrations-grid";
 import { Agents } from "@/components/sections/agents";
 import { Features } from "@/components/sections/features";
@@ -52,6 +53,7 @@ export default function HomePage() {
       <Hero />
       <Problem />
       <Solution />
+      <Stance />
       <IntegrationsGrid />
       <Agents />
       <Features />
