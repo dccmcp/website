@@ -188,7 +188,8 @@ export function Navbar({ locale = "en" }: { locale?: Locale }) {
                           MCP for {integration.software}
                         </span>
                         <span className="truncate font-mono text-[10.5px] text-muted">
-                          {integration.tools.length} {c.menu.tools} · {integration.status}
+                          {integration.tools.length} {c.menu.tools} ·{" "}
+                          {integration.releaseStage === "Building now" ? "Building now" : "Planned"}
                         </span>
                       </Link>
                     </li>

@@ -18,7 +18,14 @@ export type Integration = {
     | "FX & Simulation"
     | "2D & Texture"
     | "Sculpting & Texturing";
-  status: "Stable" | "Beta" | "Preview";
+  /**
+   * Release stage of the integration itself.
+   *
+   * `status` used to double as a maturity label, which read as "shipped and
+   * stable" on pages where nothing is published yet. `releaseStage` says what
+   * is actually true today, and `status` stays as the internal maturity note.
+   */
+  releaseStage: "Building now" | "Planned";
   tagline: string;
   summary: string;
   metaTitle: string;
@@ -49,6 +56,7 @@ export const integrations: Integration[] = [
     software: "Blender",
     name: "MCP for Blender",
     category: "3D & Animation",
+    releaseStage: "Building now",
     status: "Stable",
     tagline: "Connect AI agents to Blender — scene graph, geometry nodes, renders and batch automation.",
     summary:
@@ -165,11 +173,11 @@ export const integrations: Integration[] = [
   },
   {
     slug: "mcp-for-rhino",
-    featured: true,
     updated: "2026-09-20",
     software: "Rhino",
     name: "MCP for Rhino",
     category: "CAD & Parametric",
+    releaseStage: "Planned",
     status: "Stable",
     tagline: "Drive Rhino and Grasshopper from an AI agent — NURBS, layers, blocks and parametric definitions.",
     summary:
@@ -286,11 +294,11 @@ export const integrations: Integration[] = [
   },
   {
     slug: "mcp-for-freecad",
-    featured: true,
     updated: "2026-09-20",
     software: "FreeCAD",
     name: "MCP for FreeCAD",
     category: "CAD & Parametric",
+    releaseStage: "Planned",
     status: "Beta",
     tagline: "Parametric CAD automation for agents — sketches, features, tech drawings and STEP exports.",
     summary:
@@ -411,6 +419,7 @@ export const integrations: Integration[] = [
     software: "QGIS",
     name: "MCP for QGIS",
     category: "GIS & Geospatial",
+    releaseStage: "Building now",
     status: "Stable",
     tagline: "Let agents run real geoprocessing — layers, CRS handling, processing algorithms and print layouts.",
     summary:
@@ -526,11 +535,11 @@ export const integrations: Integration[] = [
   },
   {
     slug: "mcp-for-maya",
-    featured: true,
     updated: "2026-09-20",
     software: "Maya",
     name: "MCP for Maya",
     category: "3D & Animation",
+    releaseStage: "Planned",
     status: "Beta",
     tagline: "Connect AI agents to Maya — scene assembly, rigging, animation curves and batch rendering.",
     summary:
@@ -649,11 +658,11 @@ export const integrations: Integration[] = [
   },
   {
     slug: "mcp-for-houdini",
-    featured: true,
     updated: "2026-09-18",
     software: "Houdini",
     name: "MCP for Houdini",
     category: "FX & Simulation",
+    releaseStage: "Planned",
     status: "Beta",
     tagline: "Let agents build and cook Houdini networks — SOPs, VEX, HDAs, PDG/TOPs and USD output.",
     summary:
@@ -779,6 +788,7 @@ export const integrations: Integration[] = [
     software: "3ds Max",
     name: "MCP for 3ds Max",
     category: "3D & Animation",
+    releaseStage: "Planned",
     status: "Beta",
     tagline: "Archviz and animation automation for agents — modifiers, materials, XRefs and batch export.",
     summary:
@@ -901,6 +911,7 @@ export const integrations: Integration[] = [
     software: "Photoshop",
     name: "MCP for Photoshop",
     category: "2D & Texture",
+    releaseStage: "Planned",
     status: "Beta",
     tagline: "Agents for texture production — layer stacks, masks, color management and PBR map export.",
     summary:
@@ -1023,6 +1034,7 @@ export const integrations: Integration[] = [
     software: "ZBrush",
     name: "MCP for ZBrush",
     category: "Sculpting & Texturing",
+    releaseStage: "Planned",
     status: "Preview",
     tagline: "Sculpting pipeline automation — subtool management, remeshing, UV prep and GoZ handoff.",
     summary:

@@ -248,8 +248,8 @@ export function IntegrationPage({ slug, locale = "en" }: { slug: string; locale?
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
             <div className="flex flex-col gap-6">
               <Reveal className="flex flex-wrap items-center gap-3">
-                <Badge tone={integration.status === "Stable" ? "mint" : "neutral"}>
-                  {integration.status}
+                <Badge tone={integration.releaseStage === "Building now" ? "mint" : "neutral"}>
+                  {integration.releaseStage === "Building now" ? "Building now" : "Planned"}
                 </Badge>
                 <span className="font-mono text-[11.5px] text-muted">{integration.category}</span>
               </Reveal>

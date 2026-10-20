@@ -174,9 +174,9 @@ export default function DownloadPage() {
                       {integration.category}
                     </span>
                   </div>
-                  <Badge tone="neutral">
+                  <Badge tone={integration.releaseStage === "Building now" ? "mint" : "neutral"}>
                     <Clock className="h-3 w-3" weight="bold" />
-                    {integration.status === "Stable" ? "Coming soon" : integration.status}
+                    {integration.releaseStage === "Building now" ? "Building now" : "Planned"}
                   </Badge>
                 </div>
 

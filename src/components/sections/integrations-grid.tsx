@@ -21,9 +21,11 @@ export function IntegrationsGrid() {
         title="MCP Servers for the software you already run"
         description={
           <>
-            Each integration is a local MCP server plus a native plugin for Blender, Maya, Houdini,
-            3ds Max, Rhino, ZBrush, Photoshop, FreeCAD or QGIS. Same tool contract, same
+            Each integration is a local MCP server plus a native plugin. Same tool contract, same
             policy engine, same audit format — whichever application your pipeline depends on.
+            We are building <strong className="font-medium text-fg">Blender</strong> and{" "}
+            <strong className="font-medium text-fg">QGIS</strong> first; the rest are documented
+            and planned.
           </>
         }
       />
@@ -52,13 +54,13 @@ export function IntegrationsGrid() {
             <Plugs className="mt-0.5 h-6 w-6 shrink-0 text-mint" weight="duotone" aria-hidden="true" />
             <div className="flex flex-col gap-2">
               <h3 className="text-[17px] font-medium text-fg">
-                {integrations.length} integrations · {toolCount}+ typed tools
+                {integrations.length} integrations planned · {toolCount}+ typed tools
               </h3>
               <p className="max-w-[68ch] text-[13.5px] leading-relaxed text-muted">
-                MCP for 3ds Max and MCP for ZBrush are documented on their own pages,
-                along with the full tool list and support matrix for every integration. If your
-                software is not listed, we build private bridges on the enterprise track — Revit,
-                Civil 3D, KiCad, Ansys, Maya-based in-house tooling and more.
+                Every integration has its own page with the full tool list and support matrix, so
+                you can read exactly what a host would expose before it ships. If your software is
+                not listed, we build private bridges on the enterprise track — Revit, Civil 3D,
+                KiCad, Ansys, Maya-based in-house tooling and more.
               </p>
             </div>
           </div>

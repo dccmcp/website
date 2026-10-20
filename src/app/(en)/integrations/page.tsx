@@ -190,8 +190,8 @@ export default function IntegrationsPage() {
                         {integration.category}
                       </span>
                     </div>
-                    <Badge tone={integration.status === "Stable" ? "mint" : "neutral"}>
-                      {integration.status}
+                    <Badge tone={integration.releaseStage === "Building now" ? "mint" : "neutral"}>
+                      {integration.releaseStage === "Building now" ? "Building now" : "Planned"}
                     </Badge>
                   </div>
 

@@ -11,7 +11,7 @@ import { integrationsByCategory, integrations, toolCount } from "@/lib/integrati
 
 // Derived from the integration records so the numbers can never drift from the product pages.
 const proofPoints = [
-  { value: String(integrations.length), label: "host applications supported" },
+  { value: String(integrations.length), label: "host applications planned, 2 in build" },
   { value: `${Math.floor(toolCount / 10) * 10}+`, label: "typed tools, each risk-classed" },
   { value: "Local", label: "stdio first, nothing leaves your machine" },
 ];

@@ -88,7 +88,7 @@ const steps = [
 ];
 
 const proofPoints = [
-  { value: String(integrations.length), label: "款宿主软件已支持" },
+  { value: String(integrations.length), label: "款宿主软件已规划，2 款正在建设" },
   { value: `${Math.floor(toolCount / 10) * 10}+`, label: "个类型化工具，全部标注风险等级" },
   { value: "本地", label: "默认 stdio，数据不离开你的机器" },
 ];
@@ -253,7 +253,7 @@ export default function ChineseHomePage() {
         <SectionHeading
           eyebrow="集成"
           title="支持你已经在用的软件"
-          description="每个集成都是一个本地 MCP Server 加一个原生插件。统一的工具契约、统一的策略引擎、统一的审计格式。DCCMCP 是独立第三方集成，与任何软件厂商均无隶属关系。"
+          description="每个集成都是一个本地 MCP Server 加一个原生插件。统一的工具契约、统一的策略引擎、统一的审计格式。我们优先建设 Blender 与 QGIS，其余宿主已完成文档与规划。DCCMCP 是独立第三方集成，与任何软件厂商均无隶属关系。"
         />
         <StaggerGroup className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {featured.map((integration) => (
@@ -277,7 +277,7 @@ export default function ChineseHomePage() {
               <Plugs className="mt-0.5 h-6 w-6 shrink-0 text-mint" weight="duotone" aria-hidden="true" />
               <div className="flex flex-col gap-2">
                 <h3 className="text-[17px] font-medium text-fg">
-                  {integrations.length} 个集成 · {toolCount}+ 个类型化工具
+                  {integrations.length} 个集成已规划 · {toolCount}+ 个类型化工具
                 </h3>
                 <p className="max-w-[68ch] text-[13.5px] leading-relaxed text-muted">
                   MCP for 3ds Max 与 MCP for ZBrush 也有各自的独立页面，含完整工具清单与版本支持矩阵。如果没有你要的软件，我们在企业版提供定制私有集成。
