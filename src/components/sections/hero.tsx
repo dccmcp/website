@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Cube, Clock, Hand } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, ShieldCheck, Cube, Hand } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/section";
 import { Reveal } from "@/components/motion/reveal";
@@ -62,9 +62,9 @@ export function Hero() {
 
             <Reveal delay={0.18}>
               <div className="flex flex-wrap items-center gap-3">
-                <ButtonLink href="/download" size="lg">
-                  <Clock className="h-4 w-4" weight="bold" />
-                  Coming soon
+                <ButtonLink href="/mcp-for-zbrush#reserve" size="lg">
+                  <ArrowRight className="h-4 w-4" weight="bold" />
+                  Reserve early access
                 </ButtonLink>
                 <ButtonLink href="/docs#quickstart" variant="outline" size="lg">
                   Quickstart

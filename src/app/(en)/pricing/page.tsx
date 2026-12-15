@@ -10,9 +10,9 @@ import { plans, compare, pricingFaq } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Pricing — Free Community, Studio $39, Enterprise",
+  title: "Pricing — Visual Companion $59, Enterprise",
   description:
-    "The Community edition is free with a read-only default. Studio adds version history, shared policies and audit retention; Enterprise adds SSO and self-hosting.",
+    "Reserve the Visual Companion for $59 one-time early bird (regular $79). No charge today; app in development. Enterprise adds SSO and self-hosting.",
   alternates: { canonical: "/pricing", languages: { en: "/pricing", "zh-CN": "/zh/pricing" } },
   keywords: ["MCP pricing", "MCP server pricing", "studio MCP license", "enterprise MCP deployment"],
 };
@@ -36,13 +36,14 @@ export default function PricingPage() {
             </Reveal>
             <Reveal delay={0.05}>
               <h1 className="text-balance-tight mt-4 text-[32px] leading-[1.08] font-semibold text-fg sm:text-[42px] lg:text-[50px] lg:leading-[1.04]">
-                Free to start. Priced per seat when a team depends on it.
+                One-time early-bird price. No subscription.
               </h1>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-[60ch] text-[16px] leading-relaxed text-muted sm:text-[17px]">
-                Every plan includes the same integrations and the same safety engine. Paid plans add
-                governance, scale and support — not features you need a sales call to see.
+                Reserve the Visual Companion for $59 one-time when it ships (regular $79). Nothing is
+                charged today, and the app is still in development. Enterprise adds team governance,
+                self-hosting and custom integrations.
               </p>
             </Reveal>
           </div>
@@ -70,7 +71,7 @@ export default function PricingPage() {
                   </div>
                   {plan.featured ? (
                     <Badge tone="mint" className="shrink-0">
-                      Most popular
+                      Early bird
                     </Badge>
                   ) : null}
                 </div>
@@ -110,8 +111,9 @@ export default function PricingPage() {
 
         <Reveal className="mt-6">
           <p className="text-center text-[12.5px] text-muted">
-            Prices in USD, billed annually or monthly. Academic and early-stage discounts
-            available — <a className="text-mint hover:text-mint-bright" href="mailto:support@dccmcp.com">ask us</a>.
+            Prices in USD. Early-bird $59 is a one-time purchase (regular $79) when the Visual
+            Companion ships — no charge today. Questions?{" "}
+            <a className="text-mint hover:text-mint-bright" href="mailto:support@dccmcp.com">Email us</a>.
           </p>
         </Reveal>
       </Section>
@@ -119,8 +121,8 @@ export default function PricingPage() {
       <Section id="compare" className="border-y border-line/60 bg-ink-deep/40">
         <SectionHeading
           eyebrow="Compare"
-          title="Every difference between the plans"
-          description="No asterisks. If something is limited, the limit is written here."
+          title="What each option will include"
+          description="Planned entitlements while the product is in development. Nothing is available to install yet."
         />
 
         <Reveal className="mt-10 overflow-hidden rounded-2xl border border-line">
@@ -131,7 +133,7 @@ export default function PricingPage() {
                   <th className="w-[40%] px-5 py-4 font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
                     Feature
                   </th>
-                  {["Community", "Studio", "Enterprise"].map((name) => (
+                  {["Community", "Visual Companion", "Enterprise"].map((name) => (
                     <th
                       key={name}
                       className="px-5 py-4 font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase"

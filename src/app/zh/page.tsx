@@ -135,9 +135,9 @@ export default function ChineseHomePage() {
 
               <Reveal delay={0.18}>
                 <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href="/zh/download" size="lg">
-                    <Clock className="h-4 w-4" weight="bold" />
-                    即将发布
+                  <ButtonLink href="/zh/mcp-for-zbrush#reserve" size="lg">
+                    <ArrowRight className="h-4 w-4" weight="bold" />
+                    预订早鸟名额
                   </ButtonLink>
                   <ButtonLink href="/docs" variant="outline" size="lg">
                     阅读文档

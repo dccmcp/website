@@ -10,9 +10,9 @@ import { compare } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "定价 — 免费社区版、Studio 席位与企业版",
+  title: "定价 — 图形化伴随应用早鸟 $59 · 企业版",
   description:
-    "社区版免费，含全部公开集成与默认只读策略。Studio 增加完整版本历史、共享策略与审计留存；企业版增加 SSO、自托管与定制集成。软件包发布后即可使用。",
+    "预订图形化伴随应用，发布后早鸟价 $59 一次性买断（原价 $79）。今天不收费，产品仍在开发中，尚无发布日期；企业版提供团队治理、自托管与定制集成。",
   alternates: { canonical: "/zh/pricing", languages: { en: "/pricing", "zh-CN": "/zh/pricing" } },
   keywords: ["MCP 定价", "MCP Server 价格", "工作室 MCP 授权", "企业版 MCP 部署"],
 };
@@ -21,34 +21,33 @@ const zhPlans = {
   community: {
     name: "社区版",
     price: "免费",
-    cadence: "永久",
-    bestFor: "独立设计师、工程师与评估者",
-    blurb: "把 Agent 接到一台机器上所需的一切。发布后直接下载——无需账号、无需信用卡、无需电话。",
-    cta: "即将发布",
+    cadence: "发布时",
+    bestFor: "习惯终端的开发者与开源用户",
+    blurb: "面向开发者的免费 MCP Server，需要通过终端配置。目前尚未发布。",
+    cta: "查看集成",
     includes: [
       `全部 ${integrations.length} 款公开集成 —— 不阉割功能`,
       "默认只读的安全策略",
+      "撤销最近一次运行",
       "本地 stdio 传输",
-      "社区支持与 Discord",
-      "本地会话不限量",
+      "尚未发布 —— 发布时免费",
     ],
   },
-  pro: {
-    name: "Studio",
-    price: "$39",
-    cadence: "每用户 / 月",
-    bestFor: "交付客户项目的工作室与自由职业者",
-    blurb: "面向生产环境：多实例控制、审计日志与共享策略。",
-    cta: "开始 14 天试用",
+  companion: {
+    name: "图形化伴随应用",
+    price: "$59",
+    cadence: "一次性早鸟价 · 原价 $79",
+    bestFor: "设计师与非程序员",
+    blurb: "把 AI agent 连到 ZBrush、Blender、Maya 等软件的图形化应用——不用 GitHub、不用终端、不用改配置文件。",
+    cta: "预订早鸟名额",
     includes: [
-      "包含社区版全部内容",
-      "完整版本历史 —— 对比、标记、恢复任意一次运行",
-      "多实例与无界面 / 批量控制",
-      "审计日志 90 天留存",
-      "团队策略配置与审批门控",
-      "自定义工具注册（Skills SDK）",
-      "面向局域网 Agent 的 HTTP 传输",
-      "邮件支持，2 个工作日内响应",
+      "一步安装连接，不用终端",
+      "图形化选择我的 AI agent",
+      "agent 每步操作先经我批准",
+      "操作历史、检查点与撤销",
+      "一步配方：批量导出/改名/减面/渲染",
+      "人话状态，不看日志和 JSON",
+      "一次性买断，不是订阅",
     ],
   },
   enterprise: {
@@ -59,7 +58,7 @@ const zhPlans = {
     blurb: "面向不能中断的流水线：SSO、自托管、合规审查与定制集成。",
     cta: "联系销售",
     includes: [
-      "包含 Studio 全部内容",
+      "包含图形化伴随应用全部内容",
       "SSO/SAML、SCIM 与基于角色的访问控制",
       "自托管或气隙部署",
       "审计不限留存 + SIEM 导出",
@@ -118,28 +117,28 @@ const zhCells: Record<string, string> = {
 
 const faq = [
   {
-    q: "怎样算一个用户？",
-    a: "把 Agent 接入 DCCMCP 的具名个人。CI 或渲染农场使用的服务账号按「每条并发流水线一个席位」计算，而不是按任务数。",
+    q: "今天预订要付钱吗？",
+    a: "不用。预订免费，不会向你收费。图形化伴随应用发布后早鸟价为 $59 一次性买断（原价 $79），任何收费前我们都会先发邮件通知你。",
   },
   {
-    q: "试用集成需要付费方案吗？",
-    a: "不需要。社区版包含全部公开集成、默认只读，并且可以撤销最近一次运行。当团队开始依赖它时再升级：完整版本历史（可对比、可标记、可恢复任意一次运行），外加共享策略、审批工作流与更长的审计留存。",
+    q: "图形化伴随应用是订阅吗？",
+    a: "不是。图形化伴随应用是一次性买断：早鸟价 $59，原价 $79。没有按月或按年订阅。",
   },
   {
     q: "我的数据会离开本机吗？",
-    a: "社区版与 Studio 都不会。它们完全运行在你的硬件上。企业版自托管时，包括审计日志在内的全部流量都留在你的网络内。",
+    a: "社区版与图形化伴随应用都不会。它们完全运行在你的硬件上。企业版自托管时，包括审计日志在内的全部流量都留在你的网络内。",
   },
   {
     q: "能购买你们还没列出的软件集成吗？",
     a: "可以。企业客户可以委托我们开发私有桥接。我们已经为内部资产系统、渲染管理器和专有 CAD 工具交付过集成。",
   },
   {
-    q: "试用结束后会怎样？",
-    a: "你的配置、策略与审计历史都会完整保留，工作区回落到社区版额度，直到你选择方案。不会有任何内容被删除。",
+    q: "图形化伴随应用发布后会怎样？",
+    a: "预订过早鸟名额的人会先收到邮件。我们会在任何收费前确认价格并征求你的同意。目前还没有发布日期——应用仍在开发中。",
   },
   {
     q: "有学术或初创优惠吗？",
-    a: "有。经认证的学术实验室可在教学与非商业研究中免费使用 Studio；早期工作室也可以申请首年折扣。",
+    a: "有。经认证的学术实验室与早期工作室可以在图形化伴随应用发布前咨询折扣。",
   },
 ];
 
@@ -155,7 +154,7 @@ function Cell({ value }: { value: string | boolean }) {
 }
 
 export default function ChinesePricingPage() {
-  const order = ["community", "pro", "enterprise"] as const;
+  const order = ["community", "companion", "enterprise"] as const;
 
   return (
     <>
@@ -169,12 +168,12 @@ export default function ChinesePricingPage() {
             </Reveal>
             <Reveal delay={0.05}>
               <h1 className="text-balance-tight mt-4 text-[30px] leading-[1.15] font-semibold text-fg sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
-                发布即免费，团队依赖时再升级
+                一次性早鸟价，不做订阅
               </h1>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-[62ch] text-[15.5px] leading-relaxed text-muted sm:text-[17px]">
-                所有方案包含相同的集成与相同的安全引擎。付费方案增加的是治理、规模与支持——不是需要打销售电话才能看到的功能。
+                预订图形化伴随应用，发布后早鸟价 $59 一次性买断（原价 $79）。今天不收费，应用仍在开发中；企业版提供团队治理、自托管与定制集成。
               </p>
             </Reveal>
           </div>
@@ -185,7 +184,7 @@ export default function ChinesePricingPage() {
         <StaggerGroup className="grid gap-5 lg:grid-cols-3">
           {order.map((id) => {
             const zh = zhPlans[id];
-            const featured = id === "pro";
+            const featured = id === "companion";
             return (
               <StaggerItem key={id} className="h-full">
                 <div
@@ -205,7 +204,7 @@ export default function ChinesePricingPage() {
                     </div>
                     {featured ? (
                       <Badge tone="mint" className="shrink-0">
-                        最受欢迎
+                        早鸟预订
                       </Badge>
                     ) : null}
                   </div>
@@ -231,7 +230,13 @@ export default function ChinesePricingPage() {
                   </ul>
 
                   <ButtonLink
-                    href={id === "enterprise" ? "/enterprise" : "/zh/download"}
+                    href={
+                      id === "companion"
+                        ? "/zh/mcp-for-zbrush#reserve"
+                        : id === "enterprise"
+                          ? "/zh/enterprise#contact"
+                          : "/zh/integrations"
+                    }
                     variant={featured ? "primary" : "outline"}
                     className="mt-auto w-full"
                   >
@@ -244,7 +249,7 @@ export default function ChinesePricingPage() {
         </StaggerGroup>
         <Reveal className="mt-6">
           <p className="text-center text-[12.5px] text-muted">
-            价格以美元计，可按年或按月结算。学术与早期团队有折扣——写信到 support@dccmcp.com 咨询。
+            价格以美元计。早鸟价 $59 为一次性买断（原价 $79），在图形化伴随应用发布时生效——今天不收费。有疑问？写信到 support@dccmcp.com。
           </p>
         </Reveal>
       </Section>
@@ -252,8 +257,8 @@ export default function ChinesePricingPage() {
       <Section id="compare" className="border-y border-line/60 bg-ink-deep/40">
         <SectionHeading
           eyebrow="对比"
-          title="各方案之间的全部差异"
-          description="没有隐藏条款。凡是有限制的地方，都写在这里。"
+          title="每种选项计划包含什么"
+          description="产品仍在开发中，以下是计划中的权益。目前没有任何可安装的内容。"
         />
         <Reveal className="mt-10 overflow-hidden rounded-2xl border border-line">
           <div className="min-w-[720px] overflow-x-auto">
@@ -263,7 +268,7 @@ export default function ChinesePricingPage() {
                   <th className="w-[40%] px-5 py-4 font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
                     功能
                   </th>
-                  {["社区版", "Studio", "企业版"].map((name) => (
+                  {["社区版", "图形化伴随应用", "企业版"].map((name) => (
                     <th
                       key={name}
                       className="px-5 py-4 font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase"

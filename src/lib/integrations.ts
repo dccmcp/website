@@ -26,6 +26,8 @@ export type Integration = {
    * is actually true today, and `status` stays as the internal maturity note.
    */
   releaseStage: "Building now" | "Planned";
+  /** Internal maturity note; not rendered as a separate public claim. */
+  status: string;
   tagline: string;
   summary: string;
   metaTitle: string;
@@ -79,7 +81,7 @@ export const integrations: Integration[] = [
       { label: "Host software", value: "Blender 4.2 LTS and newer (4.5, 5.x)" },
       { label: "Runtime", value: "Python 3.11+, bundled with Blender" },
       { label: "Transport", value: "stdio (local) and streamable HTTP (remote studio)" },
-      { label: "Install", value: "Blender addon + npx dccmcp-blender" },
+      { label: "Install", value: "Blender addon + visual companion (planned)" },
       { label: "Modes", value: "Interactive viewport, background/headless, batch farm workers" },
       { label: "Platforms", value: "macOS, Windows, Linux" },
     ],
@@ -129,22 +131,18 @@ export const integrations: Integration[] = [
       {
         title: "Install the addon",
         body: "Add the DCCMCP addon to Blender and enable it in Preferences → Add-ons. The addon opens a local control channel and never listens on a public interface by default.",
-        code: "blender --command extension install dccmcp_blender",
       },
       {
         title: "Start the MCP server",
         body: "Run the server from your project directory. It discovers a running Blender session and advertises its tool list to the client.",
-        code: "npx dccmcp-blender@latest serve --port 7331",
       },
       {
         title: "Register with your agent",
         body: "Register the server with Claude Code, Codex, Cursor, OpenClaw, VS Code or any other MCP-compatible client — they all speak the same stdio or HTTP transport.",
-        code: '{\n  "mcpServers": {\n    "blender": { "command": "npx", "args": ["dccmcp-blender", "serve"] }\n  }\n}',
       },
       {
         title: "Set a policy",
         body: "Choose which tools are auto-approved, which require confirmation, and which are disabled in production files. Defaults are read-only.",
-        code: "dccmcp policy set --profile studio-default",
       },
     ],
     agents: [...agentClients, "Windsurf"],
@@ -200,7 +198,7 @@ export const integrations: Integration[] = [
       { label: "Host software", value: "Rhino 7, Rhino 8, Rhino 9 (WIP track)" },
       { label: "Runtime", value: "RhinoCommon / .NET 7 + Python 3 bridge" },
       { label: "Transport", value: "stdio (local) and streamable HTTP (studio)" },
-      { label: "Install", value: "Yak package + npx dccmcp-rhino" },
+      { label: "Install", value: "Yak package + visual companion (planned)" },
       { label: "Grasshopper", value: "Solver control, slider input, bake-back, definition introspection" },
       { label: "Platforms", value: "Windows, macOS" },
     ],
@@ -250,22 +248,18 @@ export const integrations: Integration[] = [
       {
         title: "Install the Rhino plugin",
         body: "Install the Yak package from the Rhino Package Manager, or via the command line on build machines.",
-        code: "yak install dccmcp-rhino",
       },
       {
         title: "Start the bridge",
         body: "The bridge connects your MCP client to the running Rhino document and to any open Grasshopper definitions.",
-        code: "npx dccmcp-rhino@latest serve --doc active",
       },
       {
         title: "Register the server",
         body: "Register the bridge with Claude Code, Codex, Cursor, OpenClaw or any other MCP client. Point it at the running document, or let it launch Rhino headlessly for batch work.",
-        code: '{\n  "mcpServers": {\n    "rhino": { "command": "npx", "args": ["dccmcp-rhino", "serve"] }\n  }\n}',
       },
       {
         title: "Bind a definition",
         body: "Point the agent at one or more .gh files so it can introspect inputs and outputs before it changes anything.",
-        code: "dccmcp-rhino bind ./facade-generator.gh",
       },
     ],
     agents: [...agentClients],
@@ -321,7 +315,7 @@ export const integrations: Integration[] = [
       { label: "Host software", value: "FreeCAD 0.21, 1.0 and newer" },
       { label: "Runtime", value: "Python 3.11+ with the FreeCAD Python module" },
       { label: "Transport", value: "stdio (local) and streamable HTTP (batch servers)" },
-      { label: "Install", value: "Addon Manager package + npx dccmcp-freecad" },
+      { label: "Install", value: "Addon Manager package + visual companion (planned)" },
       { label: "Workbenches", value: "Part, Part Design, Sketcher, Spreadsheet, TechDraw, Mesh, FEM (read)" },
       { label: "Platforms", value: "Windows, macOS, Linux" },
     ],
@@ -375,17 +369,14 @@ export const integrations: Integration[] = [
       {
         title: "Start the server",
         body: "The server attaches to a running FreeCAD instance or launches one headlessly for batch conversion jobs.",
-        code: "npx dccmcp-freecad@latest serve --mode attach",
       },
       {
         title: "Register with your client",
         body: "Register the server with Claude Code, Codex, Cursor, OpenClaw or any other MCP client. Batch mode is useful for nightly parameter sweeps.",
-        code: '{\n  "mcpServers": {\n    "freecad": { "command": "npx", "args": ["dccmcp-freecad", "serve"] }\n  }\n}',
       },
       {
         title: "Protect your parameters",
         body: "Mark spreadsheets and properties as protected so agents can read but not overwrite approved values.",
-        code: "dccmcp policy protect --sheet DesignTable --write allow",
       },
     ],
     agents: [...agentClients, "CI batch runners"],
@@ -442,7 +433,7 @@ export const integrations: Integration[] = [
       { label: "Host software", value: "QGIS 3.34 LTR, 3.40 and newer" },
       { label: "Runtime", value: "Python 3.11+ with the QGIS Python bindings" },
       { label: "Transport", value: "stdio (desktop) and streamable HTTP (server deployments)" },
-      { label: "Install", value: "QGIS plugin + npx dccmcp-qgis" },
+      { label: "Install", value: "QGIS plugin + visual companion (planned)" },
       { label: "Engines", value: "Processing framework, GDAL/OGR, GRASS, SAGA (when installed)" },
       { label: "Platforms", value: "Windows, macOS, Linux" },
     ],
@@ -496,17 +487,14 @@ export const integrations: Integration[] = [
       {
         title: "Start the server",
         body: "The server attaches to the running QGIS instance and registers the processing algorithms available in your installation.",
-        code: "npx dccmcp-qgis@latest serve --project inbox.qgz",
       },
       {
         title: "Register the client",
         body: "Register the server with Claude Code, Codex, Cursor, OpenClaw or any other MCP client. For shared deployments, use the HTTP transport with token auth.",
-        code: '{\n  "mcpServers": {\n    "qgis": { "command": "npx", "args": ["dccmcp-qgis", "serve"] }\n  }\n}',
       },
       {
         title: "Lock the working CRS",
         body: "Define the project CRS an agent may write into so analysis cannot silently drift between coordinate systems.",
-        code: "dccmcp policy crs --project EPSG:3857 --allow-read-any",
       },
     ],
     agents: [...agentClients, "Server-side automation"],
@@ -562,7 +550,7 @@ export const integrations: Integration[] = [
       { label: "Host software", value: "Maya 2024, 2025 and 2026" },
       { label: "Runtime", value: "Python 3.10+ (mayapy) and the Maya Python API 2.0" },
       { label: "Transport", value: "stdio (local) and streamable HTTP (studio)" },
-      { label: "Install", value: "Maya module (mod) + npx dccmcp-maya" },
+      { label: "Install", value: "Maya module (mod) + visual companion (planned)" },
       { label: "Modes", value: "Interactive session, mayapy standalone, render-farm workers" },
       { label: "Platforms", value: "Windows, macOS, Linux" },
     ],
@@ -614,22 +602,18 @@ export const integrations: Integration[] = [
       {
         title: "Install the Maya module",
         body: "Drop the DCCMCP module into your Maya module path. Per-project module directories are supported for studios that keep tooling inside a pipeline repo.",
-        code: "cp -R dccmcp-maya/ /usr/local/maya/modules/",
       },
       {
         title: "Start the bridge",
         body: "Run the bridge against the open session, or let it launch mayapy for batch work.",
-        code: "npx dccmcp-maya@latest serve --session active",
       },
       {
         title: "Register the client",
         body: "Register the server with Claude Code, Codex, Cursor, OpenClaw or any other MCP client. Studio builds can point at the shared HTTP transport instead.",
-        code: '{\n  "mcpServers": {\n    "maya": { "command": "npx", "args": ["dccmcp-maya", "serve"] }\n  }\n}',
       },
       {
         title: "Protect referenced content",
         body: "Deny writes into referenced nodes by default so an agent cannot silently modify shared assets.",
-        code: "dccmcp policy deny --tool node.create --when referenced=true",
       },
     ],
     agents: [...agentClients],
@@ -685,7 +669,7 @@ export const integrations: Integration[] = [
       { label: "Host software", value: "Houdini 20.5, 21 and newer (Core, FX, Indie)" },
       { label: "Runtime", value: "Python 3.11 via hython and the Houdini Object Model" },
       { label: "Transport", value: "stdio (local) and streamable HTTP (farm/submitter)" },
-      { label: "Install", value: "Houdini package + npx dccmcp-houdini" },
+      { label: "Install", value: "Houdini package + visual companion (planned)" },
       { label: "Systems", value: "SOPs, VEX, HDAs, PDG/TOPs, USD, Karma, Mantra" },
       { label: "Platforms", value: "Windows, Linux, macOS" },
     ],
@@ -739,22 +723,18 @@ export const integrations: Integration[] = [
       {
         title: "Install the Houdini package",
         body: "Add the DCCMCP package to your Houdini search path. Package files keep studio and project installs separate.",
-        code: "export HOUDINI_PACKAGE_PATH=/studio/tools/dccmcp:$HOUDINI_PACKAGE_PATH",
       },
       {
         title: "Start the bridge",
         body: "Attach to a running session, or use hython for batch cooks on a farm node.",
-        code: "npx dccmcp-houdini@latest serve --mode attach",
       },
       {
         title: "Register the client",
         body: "Register the server with Claude Code, Codex, Cursor, OpenClaw or any other MCP client. Farm workers use the same entry with the HTTP transport.",
-        code: '{\n  "mcpServers": {\n    "houdini": { "command": "npx", "args": ["dccmcp-houdini", "serve"] }\n  }\n}',
       },
       {
         title: "Cap the cooks",
         body: "Set cook time and memory ceilings so an agent cannot accidentally launch a full simulation on a workstation.",
-        code: "dccmcp policy limits --cook-seconds 300 --memory 12Gi",
       },
     ],
     agents: [...agentClients, "Farm submitters"],
@@ -811,7 +791,7 @@ export const integrations: Integration[] = [
       { label: "Host software", value: "3ds Max 2024, 2025 and 2026" },
       { label: "Runtime", value: "Python 3 + pymxs, with MAXScript fallback for legacy operators" },
       { label: "Transport", value: "stdio (local) and streamable HTTP (studio)" },
-      { label: "Install", value: "Plugin package + npx dccmcp-3dsmax" },
+      { label: "Install", value: "Plugin package + visual companion (planned)" },
       { label: "Renderers", value: "Arnold, V-Ray, Corona (settings validated per renderer)" },
       { label: "Platforms", value: "Windows only, matching the host application" },
     ],
@@ -862,22 +842,18 @@ export const integrations: Integration[] = [
       {
         title: "Install the plugin package",
         body: "Install into the 3ds Max plugin path, or deploy through your studio's application package manager for consistent versions across workstations.",
-        code: "3dsmaxbatch -U dccmcp-3dsmax.mzp",
       },
       {
         title: "Start the bridge",
         body: "Run the bridge against the open session, or against 3dsmaxbatch for automated passes.",
-        code: "npx dccmcp-3dsmax@latest serve --session active",
       },
       {
         title: "Register the client",
         body: "Register the server with Claude Code, Codex, Cursor, OpenClaw or any other MCP-compatible client.",
-        code: '{\n  "mcpServers": {\n    "3dsmax": { "command": "npx", "args": ["dccmcp-3dsmax", "serve"] }\n  }\n}',
       },
       {
         title: "Lock the unit system",
         body: "Pin the working unit system so an agent cannot insert geometry at the wrong scale.",
-        code: "dccmcp policy units --system metric --scale millimeters",
       },
     ],
     agents: [...agentClients],
@@ -934,7 +910,7 @@ export const integrations: Integration[] = [
       { label: "Host software", value: "Photoshop 2024, 2025 and 2026" },
       { label: "Runtime", value: "UXP plugin (JavaScript) with an ExtendScript fallback for legacy actions" },
       { label: "Transport", value: "stdio (local) and streamable HTTP (studio)" },
-      { label: "Install", value: "UXP plugin + npx dccmcp-photoshop" },
+      { label: "Install", value: "UXP plugin + visual companion (planned)" },
       { label: "Documents", value: "PSD, PSB, TIFF, PNG, JPEG, EXR (via host support)" },
       { label: "Platforms", value: "Windows, macOS" },
     ],
@@ -985,22 +961,18 @@ export const integrations: Integration[] = [
       {
         title: "Install the UXP plugin",
         body: "Install the DCCMCP plugin through the UXP Developer Tool or your studio's extension deployment.",
-        code: "uxp install ./dccmcp-photoshop.ccx",
       },
       {
         title: "Start the bridge",
         body: "The bridge connects your MCP client to the running Photoshop instance and its open documents.",
-        code: "npx dccmcp-photoshop@latest serve --session active",
       },
       {
         title: "Register the client",
         body: "Register the server with Claude Code, Codex, Cursor, OpenClaw or any other MCP-compatible client.",
-        code: '{\n  "mcpServers": {\n    "photoshop": { "command": "npx", "args": ["dccmcp-photoshop", "serve"] }\n  }\n}',
       },
       {
         title: "Declare your map convention",
         body: "Tell the server which suffixes and color spaces your engine expects so exports are validated against them.",
-        code: "dccmcp texture set --template \"{name}_{map}_{res}.png\" --linear normal,roughness,metallic,ao,height",
       },
     ],
     agents: [...agentClients],
@@ -1057,7 +1029,7 @@ export const integrations: Integration[] = [
       { label: "Host software", value: "ZBrush 2024, 2025 and newer (desktop)" },
       { label: "Runtime", value: "ZScript bridge with a companion process for mesh statistics and baking" },
       { label: "Transport", value: "stdio (local) and streamable HTTP (studio)" },
-      { label: "Install", value: "ZStartup script + npx dccmcp-zbrush" },
+      { label: "Install", value: "ZStartup script + visual companion (planned)" },
       { label: "Exchange", value: "GoZ handoff to Maya, Blender, 3ds Max and ZBrush plugins" },
       { label: "Platforms", value: "Windows, macOS" },
     ],
@@ -1109,22 +1081,18 @@ export const integrations: Integration[] = [
       {
         title: "Install the ZStartup script",
         body: "Drop the DCCMCP script into your ZBrush ZStartup folder so the bridge loads with the application.",
-        code: "cp dccmcp_zbrush.txt \"$ZBRUSH/ZStartup/\"",
       },
       {
         title: "Start the bridge",
         body: "The bridge coordinates ZScript commands with the companion process that computes mesh statistics and bakes.",
-        code: "npx dccmcp-zbrush@latest serve --companion",
       },
       {
         title: "Register the client",
         body: "Register the server with Claude Code, Codex, Cursor, OpenClaw or any other MCP-compatible client.",
-        code: '{\n  "mcpServers": {\n    "zbrush": { "command": "npx", "args": ["dccmcp-zbrush", "serve"] }\n  }\n}',
       },
       {
         title: "Set a polycount ceiling",
         body: "Cap the polygon budget an agent may request so a retopology pass cannot push a subtool past what your downstream tools can open.",
-        code: "dccmcp policy limits --max-polygons 8000000",
       },
     ],
     agents: [...agentClients],

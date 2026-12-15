@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { buildEnquiryEmail } from "@/lib/enquiry-email";
+import { MailConfigError, sendMail } from "@/lib/mailer";
 import { site } from "@/lib/site";
+import { verifyTurnstileRequest } from "@/lib/turnstile-server";
 
 type Payload = {
   name?: string;
@@ -14,13 +16,6 @@ type Payload = {
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
-
-type SiteverifyResponse = {
-  success?: boolean;
-  "error-codes"?: string[];
-};
 
 /**
  * Transport resolution order:
@@ -63,43 +58,17 @@ export async function POST(request: Request) {
 
   // Cloudflare Turnstile. Enforced only when a secret is configured, so local
   // development and previews keep working without Cloudflare keys.
-  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  const token = body.turnstileToken?.trim() ?? "";
+  const verdict = await verifyTurnstileRequest(request, token);
 
-  if (turnstileSecret) {
-    const token = body.turnstileToken?.trim() ?? "";
-    const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    const rejected = NextResponse.json(
+  if (!verdict.ok) {
+    return NextResponse.json(
       {
         error: "captcha-failed",
         message: "We could not verify that you are human. Reload the page and try again.",
       },
       { status: 403 },
     );
-
-    if (!token) return rejected;
-
-    let verdict: SiteverifyResponse | null = null;
-
-    try {
-      const response = await fetch(SITEVERIFY_URL, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          secret: turnstileSecret,
-          response: token,
-          ...(forwarded ? { remoteip: forwarded } : {}),
-        }),
-        cache: "no-store",
-      });
-      verdict = (await response.json()) as SiteverifyResponse;
-    } catch (error) {
-      console.error("Contact form: Turnstile verification failed", error);
-    }
-
-    if (!verdict?.success) {
-      console.warn("Contact form: Turnstile rejected a submission", verdict?.["error-codes"]);
-      return rejected;
-    }
   }
 
   const enquiry = {
@@ -113,121 +82,28 @@ export async function POST(request: Request) {
     message,
   };
 
-  const toEmail = process.env.CONTACT_TO_EMAIL;
   const { subject, text, html } = buildEnquiryEmail(enquiry);
   const fromEmail = process.env.CONTACT_FROM_EMAIL ?? `${site.name} <support@${site.domain}>`;
-
-  const zeptoKey = process.env.ZEPTOMAIL_API_KEY;
-
-  if (zeptoKey && toEmail) {
-    // ZeptoMail wants the bare address and an optional display name in separate
-    // fields, so a `Name <addr>` string has to be split apart here.
-    const from = parseAddress(fromEmail);
-
-    try {
-      const response = await fetch(zeptoEndpoint(), {
-        method: "POST",
-        headers: {
-          accept: "application/json",
-          "content-type": "application/json",
-          authorization: `Zoho-enczapikey ${zeptoKey}`,
-        },
-        body: JSON.stringify({
-          from,
-          to: [{ email_address: { address: toEmail } }],
-          // ZeptoMail is inconsistent here: `to` nests under email_address,
-          // `reply_to` takes the address at the top level.
-          reply_to: [{ address: email, name }],
-          subject,
-          textbody: text,
-          htmlbody: html,
-        }),
-        cache: "no-store",
-      });
-
-      if (!response.ok) {
-        const detail = await response.text();
-        console.error("ZeptoMail rejected the enquiry:", response.status, detail);
-        throw new Error(`ZeptoMail responded ${response.status}`);
-      }
-
-      return NextResponse.json({ ok: true, delivered: true, via: "zeptomail" });
-    } catch (error) {
-      console.error("Contact form: ZeptoMail transport failed", error);
+  const delivery = await sendMail({
+    toEmail: process.env.CONTACT_TO_EMAIL ?? "",
+    fromEmail,
+    replyTo: { address: email, name },
+    subject,
+    text,
+    html,
+    webhookBody: enquiry,
+  }).catch((error: unknown) => {
+    if (error instanceof MailConfigError) {
       return NextResponse.json(
         {
-          error: "transport-failed",
-          message: `We could not deliver that just now. Email ${site.email} and we will pick it up.`,
+          error: "no-transport",
+          message: `The contact endpoint is not configured on this deployment. Please email ${site.email} and we will reply within one business day.`,
         },
-        { status: 502 },
+        { status: 503 },
       );
     }
-  }
 
-  const resendKey = process.env.RESEND_API_KEY;
-
-  if (resendKey && toEmail) {
-    try {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          authorization: `Bearer ${resendKey}`,
-          "content-type": "application/json",
-        },
-        body: JSON.stringify({
-          from: fromEmail,
-          to: [toEmail],
-          reply_to: email,
-          subject,
-          text,
-          html,
-        }),
-        cache: "no-store",
-      });
-
-      if (!response.ok) {
-        const detail = await response.text();
-        console.error("Resend rejected the enquiry:", response.status, detail);
-        throw new Error(`Resend responded ${response.status}`);
-      }
-
-      return NextResponse.json({ ok: true, delivered: true, via: "resend" });
-    } catch (error) {
-      console.error("Contact form: Resend transport failed", error);
-      return NextResponse.json(
-        {
-          error: "transport-failed",
-          message: `We could not deliver that just now. Email ${site.email} and we will pick it up.`,
-        },
-        { status: 502 },
-      );
-    }
-  }
-
-  const endpoint = process.env.CONTACT_WEBHOOK_URL;
-
-  if (!endpoint) {
-    return NextResponse.json(
-      {
-        error: "no-transport",
-        message: `The contact endpoint is not configured on this deployment. Please email ${site.email} and we will reply within one business day.`,
-      },
-      { status: 503 },
-    );
-  }
-
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(enquiry),
-      cache: "no-store",
-    });
-
-    if (!response.ok) throw new Error(`Upstream responded ${response.status}`);
-    return NextResponse.json({ ok: true, delivered: true, via: "webhook" });
-  } catch (error) {
-    console.error("Contact form: webhook transport failed", error);
+    console.error("Contact form: transport failed", error);
     return NextResponse.json(
       {
         error: "transport-failed",
@@ -235,20 +111,9 @@ export async function POST(request: Request) {
       },
       { status: 502 },
     );
-  }
-}
+  });
 
-/** ZeptoMail runs regional API hosts; the default is the global one. */
-function zeptoEndpoint() {
-  return process.env.ZEPTOMAIL_API_URL ?? "https://api.zeptomail.com/v1.1/email";
-}
+  if (delivery instanceof NextResponse) return delivery;
 
-/** Split `Display Name <addr@example.com>` into ZeptoMail's address shape. */
-function parseAddress(value: string) {
-  const match = value.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
-
-  if (!match) return { address: value.trim() };
-
-  const [, name, address] = match;
-  return name ? { address, name } : { address };
+  return NextResponse.json({ ok: true, delivered: true, via: delivery.via });
 }

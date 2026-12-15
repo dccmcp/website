@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Bell, Check, Clock, ShieldCheck, Terminal } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Bell, Check, Clock, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 import { Container, Eyebrow, Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Faq } from "@/components/sections/faq";
 import { integrations, toolCount } from "@/lib/integrations";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "即将发布 — 软件包内测中",
+  title: "早鸟预订 — 软件包尚未发布",
   description:
-    "Blender、Maya、Houdini、3ds Max、Rhino、ZBrush、Photoshop、FreeCAD、QGIS 的 DCCMCP 集成正在内测，发布时邮件通知订阅列表。",
+    "Blender、Maya、Houdini、3ds Max、Rhino、ZBrush、Photoshop、FreeCAD、QGIS 的 DCCMCP 图形化伴随应用仍在开发中，目前没有可下载的软件包；预订早鸟名额告诉我们优先做什么。",
   alternates: { canonical: "/zh/download", languages: { en: "/download", "zh-CN": "/zh/download" } },
-  keywords: ["DCCMCP 发布时间", "MCP for Blender 下载", "npx dccmcp-blender", "MCP for Maya 中文"],
+  keywords: ["DCCMCP 发布时间", "MCP for Blender 下载", "MCP for Maya 中文"],
 };
 
 const packageName = (slug: string) => `dccmcp-${slug.replace("mcp-for-", "")}`;
 
-const notifyHref = `mailto:${site.email}?subject=${encodeURIComponent(
-  "DCCMCP 发布通知订阅",
-)}&body=${encodeURIComponent("请在 DCCMCP 集成发布时通知我。\n\n我使用的软件：\n\n")}`;
+const reserveHref = "/zh/mcp-for-zbrush#reserve";
 
 const included = [
   `全部 ${integrations.length} 款公开集成 —— 不阉割功能`,
@@ -35,15 +32,15 @@ const included = [
 const faq = [
   {
     q: "软件包什么时候发布？",
-    a: `目前正在内测。等安全与回滚机制在全部 ${integrations.length} 个集成上都经得起考验，我们就会发布，并在当天邮件通知订阅列表。写信到 support@dccmcp.com 说明你用的软件，我们会告诉你排在什么位置。`,
+    a: `仍在开发中，目前没有发布日期。请在集成页面预订早鸟名额，告诉我们优先开发哪些软件和功能——有可测试版本时我们会邮件通知名单上的所有人。`,
   },
   {
     q: "现在能下载或安装吗？",
-    a: "不能。本站目前没有任何下载链接，npm 与 PyPI 上也没有软件包。你在集成页面看到的安装命令描述的是我们即将发布的接口，现在还不能用。",
+    a: "不能。本站目前没有任何下载链接，npm 与 PyPI 上也没有软件包，也没有任何现在就能用的安装命令。集成页面描述的是正在开发的图形化伴随应用，目前尚无可安装内容。",
   },
   {
     q: "社区版会免费吗？",
-    a: "会。所有集成与全部工具都在免费的社区版里，默认策略为只读，并且可以撤销最近一次运行——与开源方案同等的安全底线。付费方案增加的是开源方案没有的东西：完整版本历史、团队策略配置、审批工作流、更长的审计留存、SIEM 导出、多实例编排与支持服务。这是更深一层的安全与运维能力，不是阉割工具面。",
+    a: "会。面向开发者的社区版发布时免费，默认只读，并且可以撤销最近一次运行。图形化伴随应用是独立的可视化产品，发布后早鸟价 $59 一次性买断（原价 $79）；今天预订免费。",
   },
   {
     q: "会支持哪些 Agent？",
@@ -65,7 +62,7 @@ export default function ChineseDownloadPage() {
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
             <div className="flex flex-col gap-6">
               <Reveal>
-                <Eyebrow>即将发布</Eyebrow>
+                <Eyebrow>早鸟预订</Eyebrow>
               </Reveal>
               <Reveal delay={0.05}>
                 <h1 className="text-balance-tight text-[30px] leading-[1.15] font-semibold text-fg sm:text-[40px] lg:text-[48px] lg:leading-[1.1]">
@@ -74,17 +71,17 @@ export default function ChineseDownloadPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="max-w-[58ch] text-[15.5px] leading-relaxed text-muted sm:text-[17px]">
-                  全部 {integrations.length} 个集成正在内测。目前没有可下载的内容——npm 与 PyPI 上没有包，本站也没有下载链接。发布时，这个页面会变成安装指南，订阅列表里的人会第一时间收到通知。
+                  全部 {integrations.length} 个集成仍在开发中。目前没有可下载的内容——npm 与 PyPI 上没有包，本站也没有安装器。预订早鸟名额，告诉我们优先开发哪些软件和功能；图形化伴随应用发布时，这个页面会变成安装指南。
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
                 <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href={notifyHref} size="lg">
-                    <Bell className="h-4 w-4" weight="bold" />
-                    订阅发布通知
+                  <ButtonLink href={reserveHref} size="lg">
+                    预订早鸟名额
+                    <ArrowRight className="h-4 w-4" weight="bold" />
                   </ButtonLink>
-                  <ButtonLink href="/docs" variant="outline" size="lg">
-                    阅读文档
+                  <ButtonLink href="/zh/integrations" variant="outline" size="lg">
+                    浏览全部集成
                   </ButtonLink>
                 </div>
               </Reveal>
@@ -92,15 +89,15 @@ export default function ChineseDownloadPage() {
                 <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-muted">
                   <li className="inline-flex items-center gap-1.5">
                     <Clock className="h-4 w-4 text-mint" weight="duotone" />
-                    内测中
+                    开发中
                   </li>
                   <li className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="h-4 w-4 text-mint" weight="duotone" />
                     社区版将免费
                   </li>
                   <li className="inline-flex items-center gap-1.5">
-                    <Terminal className="h-4 w-4 text-mint" weight="duotone" />
-                    纯本地，无遥测
+                    <Check className="h-4 w-4 text-mint" weight="duotone" />
+                    今天不收费
                   </li>
                 </ul>
               </Reveal>
@@ -110,32 +107,28 @@ export default function ChineseDownloadPage() {
               <div className="glass overflow-hidden rounded-2xl">
                 <div className="border-b border-line/70 px-5 py-3">
                   <span className="font-mono text-[11px] tracking-wide text-muted uppercase">
-                    发布通知
+                    早鸟预订
                   </span>
                 </div>
                 <div className="flex flex-col gap-4 p-5">
                   <p className="text-[13.5px] leading-relaxed text-muted">
-                    写信告诉我们你用的软件，对应集成发布时我们会通知你。
+                    预订早鸟名额，告诉我们优先开发哪些软件和功能。今天不会收取任何费用。
                   </p>
                   <a
-                    href={notifyHref}
+                    href={reserveHref}
                     className="inline-flex items-center gap-2 font-mono text-[12.5px] text-mint transition-colors hover:text-mint-bright"
                   >
-                    {site.email}
+                    预订早鸟名额
                     <ArrowRight className="h-3.5 w-3.5" weight="bold" />
                   </a>
                   <div className="rounded-lg border border-line/80 bg-ink/70 p-4">
                     <p className="font-mono text-[11px] tracking-[0.12em] text-muted/80 uppercase">
-                      计划中的接口
+                      安装器
                     </p>
-                    <pre className="mt-2 overflow-x-auto font-mono text-[11.5px] leading-relaxed text-mint/90">
-{`npx dccmcp-blender serve
-# 尚未发布`}
-                    </pre>
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
+                      目前没有可用的安装器、软件包或命令。图形化伴随应用发布后，这个页面会变成安装指南。
+                    </p>
                   </div>
-                  <p className="text-[12px] leading-relaxed text-muted/80">
-                    上面的命令是我们即将发布的接口，软件包发布前它不能使用。
-                  </p>
                 </div>
               </div>
             </Reveal>
@@ -147,7 +140,7 @@ export default function ChineseDownloadPage() {
         <SectionHeading
           eyebrow="状态"
           title="即将支持哪些软件，各自进展如何"
-          description="每个集成都由一个原生插件加一个本地 MCP Server 组成。下方列出的包名已经预留，将在发布时上线。"
+          description="每个集成计划由一个本地 MCP Server 加图形化伴随应用组成。目前还没有发布任何内容。"
         />
         <StaggerGroup className="mt-12 grid gap-4 md:grid-cols-2">
           {integrations.map((integration) => (
@@ -166,7 +159,7 @@ export default function ChineseDownloadPage() {
                 <dl className="flex flex-col gap-2 text-[13px]">
                   <div className="flex flex-col gap-0.5">
                     <dt className="font-mono text-[10.5px] tracking-[0.12em] text-muted/80 uppercase">
-                      计划包名
+                      预留包名（尚未发布）
                     </dt>
                     <dd className="font-mono text-[11.5px] text-mint/90">
                       {packageName(integration.slug)}
@@ -224,11 +217,11 @@ export default function ChineseDownloadPage() {
                 会碰生产文件的 Agent 自动化，必须做到「无聊且可回滚」。我们正在把这些前提做完——覆盖每个宿主软件的检查点与回滚行为、策略模型、审计输出——然后才会把安装包放到任何人面前。
               </p>
               <p className="text-[13.5px] leading-relaxed text-muted">
-                设计伙伴正在用真实生产场景测试。想加入的话，告诉我们你用什么软件。
+                我们正在寻找设计伙伴，等有可测试版本时用真实生产文件验证。想加入的话，预订早鸟名额并告诉我们你用什么软件。
               </p>
-              <ButtonLink href={notifyHref} variant="outline" className="mt-auto self-start">
+              <ButtonLink href={reserveHref} variant="outline" className="mt-auto self-start">
                 <Bell className="h-4 w-4" weight="bold" />
-                订阅发布通知
+                预订早鸟名额
               </ButtonLink>
             </div>
           </Reveal>

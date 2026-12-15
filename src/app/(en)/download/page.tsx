@@ -1,37 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Bell, Check, Clock, ShieldCheck, Terminal } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Bell, Check, Clock, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
 import { Container, Eyebrow, Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Faq } from "@/components/sections/faq";
 import { integrations, toolCount } from "@/lib/integrations";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Coming soon — Packages in Private Testing",
+  title: "Early access — Packages not published yet",
   description:
-    "DCCMCP integrations for Blender, Maya, Houdini, 3ds Max, Rhino, ZBrush, Photoshop, FreeCAD and QGIS are in private testing.",
+    "DCCMCP integrations are still in development. There is no package to download today — reserve early access and tell us which software and features to build first.",
   alternates: { canonical: "/download", languages: { en: "/download", "zh-CN": "/zh/download" } },
   keywords: [
     "DCCMCP release date",
     "MCP server for Blender download",
-    "npx dccmcp-blender",
     "MCP for Maya release",
   ],
 };
 
 const packageName = (slug: string) => `dccmcp-${slug.replace("mcp-for-", "")}`;
 
-const notifyHref = `mailto:${site.email}?subject=${encodeURIComponent(
-  "Notify me when DCCMCP packages publish",
-)}&body=${encodeURIComponent(
-  "Please let me know when the DCCMCP integrations are available.\n\nSoftware I use:\n\n",
-)}`;
+const reserveHref = "/mcp-for-zbrush#reserve";
 
 const included = [
-  "Every public integration — all 10 products, no feature gating",
+  `Every public integration — all ${integrations.length} products`,
   "Full typed tool surface for each host application",
   "Safety policy engine with a read-only default",
   "Undo for the last run, straight from the console",
@@ -42,15 +36,15 @@ const included = [
 const faq = [
   {
     q: "When will the packages be published?",
-    a: `They are in private testing now. We publish when the safety and rollback behaviour holds up across all ${integrations.length} integrations, and we email everyone on the notification list the day it happens. Email support@dccmcp.com with the software you use and we will tell you where you are in the queue.`,
+    a: `They are still in development and there is no release date yet. Reserve early access on the integration pages to tell us which software and features to build first — we email everyone on the list when there is something ready to test.`,
   },
   {
     q: "Can I download or install anything today?",
-    a: "No. There is no download link on this site yet and no package on npm or PyPI. The install commands you see on the integration pages describe the interface we are shipping — they do not work yet.",
+    a: "No. There is no download link on this site yet, no package on npm or PyPI, and no install command that works today. The integration pages describe the visual companion we are building; nothing is installable yet.",
   },
   {
     q: "Will the Community edition be free?",
-    a: "Yes. Every integration and every tool is available on the free Community edition, with a read-only default policy and undo for the last run — the same safety floor the open-source servers give you. Paid plans add what they do not: full version history, shared policy profiles, approval workflows, longer audit retention, SIEM export, multi-instance orchestration and support. It is a deeper safety and operations layer, not a restricted tool surface.",
+    a: "Yes. The Community edition for developers will be free at launch, with a read-only default policy and undo for the last run. The Visual Companion is a separate visual app with a one-time early-bird price of $59 (regular $79) when it ships; reserving is free today.",
   },
   {
     q: "Which agents will it work with?",
@@ -58,7 +52,7 @@ const faq = [
   },
   {
     q: "Can I get early access for my studio?",
-    a: "We are onboarding design partners who can test against real production files and give feedback on the policy model. Email support@dccmcp.com describing your pipeline and the software you would connect.",
+    a: "We are looking for design partners to test against real production files when a build is ready and give feedback on the policy model. Reserve early access or email support@dccmcp.com describing your pipeline and the software you would connect.",
   },
 ];
 
@@ -72,7 +66,7 @@ export default function DownloadPage() {
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
             <div className="flex flex-col gap-6">
               <Reveal>
-                <Eyebrow>Coming soon</Eyebrow>
+                <Eyebrow>Early access</Eyebrow>
               </Reveal>
               <Reveal delay={0.05}>
                 <h1 className="text-balance-tight text-[32px] leading-[1.08] font-semibold text-fg sm:text-[42px] lg:text-[50px] lg:leading-[1.04]">
@@ -81,21 +75,20 @@ export default function DownloadPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="max-w-[58ch] text-[16px] leading-relaxed text-muted sm:text-[17px]">
-                  All {integrations.length} integrations are in private testing. There is nothing to
-                  download today —
-                  no package on npm or PyPI, and no download link on this site. When they publish,
-                  this page becomes the install guide and everyone on the notification list hears
-                  first.
+                  All {integrations.length} integrations are still in development. There is nothing
+                  to download today — no package on npm or PyPI, and no installer on this site. Reserve
+                  early access to tell us which software and features to build first; this page will
+                  become the install guide when the visual companion ships.
                 </p>
               </Reveal>
               <Reveal delay={0.15}>
                 <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href={notifyHref} size="lg">
-                    <Bell className="h-4 w-4" weight="bold" />
-                    Get notified
+                  <ButtonLink href={reserveHref} size="lg">
+                    Reserve early access
+                    <ArrowRight className="h-4 w-4" weight="bold" />
                   </ButtonLink>
-                  <ButtonLink href="/docs" variant="outline" size="lg">
-                    Read the docs
+                  <ButtonLink href="/integrations" variant="outline" size="lg">
+                    Browse integrations
                   </ButtonLink>
                 </div>
               </Reveal>
@@ -103,15 +96,15 @@ export default function DownloadPage() {
                 <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-muted">
                   <li className="inline-flex items-center gap-1.5">
                     <Clock className="h-4 w-4 text-mint" weight="duotone" />
-                    In private testing
+                    In development
                   </li>
                   <li className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="h-4 w-4 text-mint" weight="duotone" />
                     Community edition will be free
                   </li>
                   <li className="inline-flex items-center gap-1.5">
-                    <Terminal className="h-4 w-4 text-mint" weight="duotone" />
-                    Local only, no telemetry
+                    <Check className="h-4 w-4 text-mint" weight="duotone" />
+                    No charge today
                   </li>
                 </ul>
               </Reveal>
@@ -121,34 +114,30 @@ export default function DownloadPage() {
               <div className="glass overflow-hidden rounded-2xl">
                 <div className="border-b border-line/70 px-5 py-3">
                   <span className="font-mono text-[11px] tracking-wide text-muted uppercase">
-                    Notification list
+                    Early-access reservation
                   </span>
                 </div>
                 <div className="flex flex-col gap-4 p-5">
                   <p className="text-[13.5px] leading-relaxed text-muted">
-                    Email us with the software you use and we will tell you when that integration
-                    publishes.
+                    Reserve early access to tell us which software and features to build first. No
+                    payment is collected today.
                   </p>
                   <a
-                    href={notifyHref}
+                    href={reserveHref}
                     className="inline-flex items-center gap-2 font-mono text-[12.5px] text-mint transition-colors hover:text-mint-bright"
                   >
-                    {site.email}
+                    Reserve early access
                     <ArrowRight className="h-3.5 w-3.5" weight="bold" />
                   </a>
                   <div className="rounded-lg border border-line/80 bg-ink/70 p-4">
                     <p className="font-mono text-[11px] tracking-[0.12em] text-muted/80 uppercase">
-                      Planned interface
+                      Installers
                     </p>
-                    <pre className="mt-2 overflow-x-auto font-mono text-[11.5px] leading-relaxed text-mint/90">
-{`npx dccmcp-blender serve
-# not published yet`}
-                    </pre>
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-muted">
+                      No installer, package or command is available today. When the visual companion
+                      ships, this page becomes the install guide.
+                    </p>
                   </div>
-                  <p className="text-[12px] leading-relaxed text-muted/80">
-                    The command above is the interface we are shipping. It does not work until the
-                    packages publish.
-                  </p>
                 </div>
               </div>
             </Reveal>
@@ -160,7 +149,7 @@ export default function DownloadPage() {
         <SectionHeading
           eyebrow="Status"
           title="What is coming, and where each integration stands"
-          description="Every integration is a native plugin plus a local MCP server. The package name under each entry is reserved and will be published at launch."
+          description="Every integration is planned as a visual companion over a local MCP server. Nothing is published yet."
         />
 
         <StaggerGroup className="mt-12 grid gap-4 md:grid-cols-2">
@@ -183,7 +172,7 @@ export default function DownloadPage() {
                 <dl className="flex flex-col gap-2 text-[13px]">
                   <div className="flex flex-col gap-0.5">
                     <dt className="font-mono text-[10.5px] tracking-[0.12em] text-muted/80 uppercase">
-                      Planned package
+                      Reserved package name (not published)
                     </dt>
                     <dd className="font-mono text-[11.5px] text-mint/90">
                       {packageName(integration.slug)}
@@ -247,12 +236,12 @@ export default function DownloadPage() {
                 installers in front of anyone.
               </p>
               <p className="text-[13.5px] leading-relaxed text-muted">
-                Design partners are testing against real production scenes now. If you want to be one
-                of them, tell us what you run.
+                We are looking for design partners to test against real production files when a build
+                is ready. If you want to be one of them, reserve early access and tell us what you run.
               </p>
-              <ButtonLink href={notifyHref} variant="outline" className="mt-auto self-start">
+              <ButtonLink href={reserveHref} variant="outline" className="mt-auto self-start">
                 <Bell className="h-4 w-4" weight="bold" />
-                Get notified
+                Reserve early access
               </ButtonLink>
             </div>
           </Reveal>

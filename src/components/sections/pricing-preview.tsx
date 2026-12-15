@@ -12,8 +12,8 @@ export function PricingPreview() {
     <Section id="pricing" className="border-b border-line/60">
       <SectionHeading
         eyebrow="Pricing"
-        title="Free at launch, upgrade when a team depends on it"
-        description="The Community plan includes every public integration with a read-only default. Studio and Enterprise add the safety layer production pipelines need — checkpointed writes with rollback — plus governance, scale and support."
+        title="One-time early-bird price, no subscription"
+        description="Reserve the Visual Companion for $59 one-time when it ships (regular $79) — no GitHub, no terminal, no JSON config. Nothing is charged today, and the app is still in development."
       />
 
       <StaggerGroup className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -32,7 +32,7 @@ export function PricingPreview() {
                   <h3 className="text-[15px] font-medium text-fg">{plan.name}</h3>
                   <p className="max-w-[26ch] text-[12.5px] leading-snug text-muted">{plan.bestFor}</p>
                 </div>
-                {plan.featured ? <Badge tone="mint" className="shrink-0">Most popular</Badge> : null}
+                {plan.featured ? <Badge tone="mint" className="shrink-0">Early bird</Badge> : null}
               </div>
 
               <div className="flex items-baseline gap-2">

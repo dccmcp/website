@@ -15,6 +15,7 @@ import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { Faq } from "@/components/sections/faq";
 import { BrandIcon } from "@/components/site/brand-icon";
 import { FinalCta } from "@/components/sections/final-cta";
+import { PreorderSection } from "@/components/sections/preorder-section";
 import { getIntegration, integrations, relatedIntegrations, type Integration } from "@/lib/integrations";
 import { agentIconFor } from "@/lib/agents";
 import { getIntegrationZh } from "@/lib/integrations.zh";
@@ -40,12 +41,18 @@ const T = {
     install: "Install",
     installTitle: (n: string) => `Install ${n} in four steps`,
     installDesc: (sw: string) => `Everything runs locally. The server binds to loopback by default and only exposes the tools you approve in ${sw}.`,
-    prerelease: "Pre-release.",
-    prereleaseBody: (n: string) => `These commands describe the interface we are shipping for ${n} — the packages are not published yet.`,
-    prereleaseLink: (n: string) => `Get notified when ${n} launches`,
+    prerelease: "In development.",
+    prereleaseBody: (n: string) =>
+      `The visual companion for ${n} is still being built — there is no package, installer or command that works today.`,
+    prereleaseLink: () => "Reserve early access",
     agentsTitle: (n: string) => `${n} works with the agents you already use`,
     agentsNote: "Any other MCP-compatible client works too — one config entry, stdio by default.",
     readDocs: "Read the docs",
+    reserveCta: "Reserve early access",
+    seeTools: "See planned tools",
+    positioning: (sw: string) =>
+      `A visual companion app that connects your AI agent to ${sw} — no GitHub, no terminal, no JSON config.`,
+    plannedStep: "Planned step",
     related: "Also available",
     relatedTitle: (sw: string) => `Other MCP integrations that pair with ${sw}`,
     viewIntegration: "View integration",
@@ -70,12 +77,18 @@ const T = {
     install: "安装",
     installTitle: (n: string) => `四步安装 ${n}`,
     installDesc: (sw: string) => `全部本地运行。服务默认只绑定回环地址，且只暴露你在 ${sw} 中批准的工具。`,
-    prerelease: "预发布。",
-    prereleaseBody: () => "以下命令描述的是我们即将发布的接口，软件包尚未发布。",
-    prereleaseLink: (n: string) => `订阅 ${n} 发布通知`,
+    prerelease: "开发中。",
+    prereleaseBody: (n: string) =>
+      `面向 ${n} 的图形化伴随应用仍在开发中——目前没有可用的软件包、安装器或命令。`,
+    prereleaseLink: () => "预订早鸟名额",
     agentsTitle: (n: string) => `${n} 兼容你正在使用的 Agent`,
     agentsNote: "任何其他兼容 MCP 的客户端同样可用——只需一条配置，默认走 stdio。",
     readDocs: "阅读文档",
+    reserveCta: "预订早鸟名额",
+    seeTools: "查看计划工具",
+    positioning: (sw: string) =>
+      `图形化伴随应用，把你的 AI agent 连到 ${sw}——不用 GitHub、不用终端、不用改配置文件。`,
+    plannedStep: "计划步骤",
     related: "其他集成",
     relatedTitle: (sw: string) => `常与 ${sw} 搭配使用的其他 MCP 集成`,
     viewIntegration: "查看集成",
@@ -266,14 +279,20 @@ export function IntegrationPage({ slug, locale = "en" }: { slug: string; locale?
                 </p>
               </Reveal>
 
+              <Reveal delay={0.12}>
+                <p className="max-w-[58ch] text-[14.5px] leading-relaxed text-mint-bright/90">
+                  {copy.positioning(integration.software)}
+                </p>
+              </Reveal>
+
               <Reveal delay={0.15}>
                 <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href="/docs#quickstart" size="lg">
-                    Install {integration.software} integration
+                  <ButtonLink href="#reserve" size="lg">
+                    {copy.reserveCta}
                     <ArrowRight className="h-4 w-4" weight="bold" />
                   </ButtonLink>
-                  <ButtonLink href="/download" variant="outline" size="lg">
-                    Coming soon
+                  <ButtonLink href="#tools" variant="outline" size="lg">
+                    {copy.seeTools}
                   </ButtonLink>
                 </div>
               </Reveal>
@@ -324,6 +343,13 @@ export function IntegrationPage({ slug, locale = "en" }: { slug: string; locale?
           </div>
         </Container>
       </section>
+
+      <PreorderSection
+        software={integration.software}
+        defaultHost={integration.software}
+        hosts={integrations.map((item) => item.software)}
+        locale={locale}
+      />
 
       {/* Definition block: answers the primary search intent in plain language. */}
       <Section className="border-y border-line/60 bg-ink-deep/40 py-16">
@@ -462,8 +488,8 @@ export function IntegrationPage({ slug, locale = "en" }: { slug: string; locale?
             <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" weight="bold" />
             <p className="text-[13px] leading-relaxed text-amber-100">
               <span className="font-medium">{copy.prerelease}</span> {copy.prereleaseBody(integration.name)}{" "}
-              <Link href="/download" className="underline decoration-amber-200/40 underline-offset-4">
-                Get notified when {integration.name} launches
+              <Link href="#reserve" className="underline decoration-amber-200/40 underline-offset-4">
+                {copy.prereleaseLink()}
               </Link>
               .
             </p>
@@ -475,7 +501,7 @@ export function IntegrationPage({ slug, locale = "en" }: { slug: string; locale?
             <Reveal key={step.title} delay={index * 0.05}>
               <div className="flex h-full flex-col gap-3 rounded-2xl border border-line bg-panel p-6">
                 <span className="font-mono text-[11px] text-mint">
-                  STEP {String(index + 1).padStart(2, "0")}
+                  {copy.plannedStep} {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-[16px] font-medium text-fg">{step.title}</h3>
                 <p className="text-[13.5px] leading-relaxed text-muted">{step.body}</p>
@@ -568,7 +594,7 @@ export function IntegrationPage({ slug, locale = "en" }: { slug: string; locale?
       </Section>
 
       <Faq id="faq" items={integration.faq} locale={locale} />
-      <FinalCta />
+      <FinalCta locale={locale} />
     </>
   );
 }
