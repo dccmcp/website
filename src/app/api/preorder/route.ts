@@ -4,7 +4,6 @@ import { MailConfigError, sendMail } from "@/lib/mailer";
 import { validatePreorder, type PreorderRequest } from "@/lib/preorder";
 import { buildPreorderEmail } from "@/lib/preorder-email";
 import { site } from "@/lib/site";
-import { verifyTurnstileRequest } from "@/lib/turnstile-server";
 
 export async function POST(request: Request) {
   let parsed: unknown;
@@ -33,19 +32,6 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: "Validation failed.", fields: errors },
       { status: 422 },
-    );
-  }
-
-  const token = typeof body.turnstileToken === "string" ? body.turnstileToken.trim() : "";
-  const verdict = await verifyTurnstileRequest(request, token);
-
-  if (!verdict.ok) {
-    return NextResponse.json(
-      {
-        error: "captcha-failed",
-        message: "We could not verify that you are human. Reload the page and try again.",
-      },
-      { status: 403 },
     );
   }
 

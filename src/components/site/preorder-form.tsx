@@ -118,7 +118,7 @@ export function PreorderForm({
   const widgetRef = useRef<HTMLDivElement | null>(null);
   const widgetIdRef = useRef<string | null>(null);
 
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const siteKey: string | undefined = undefined; // Turnstile widget failed to load for real visitors; preorder relies on honeypot + server validation instead.
 
   useEffect(() => {
     if (!siteKey) return;
