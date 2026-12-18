@@ -1026,8 +1026,8 @@ export const integrations: Integration[] = [
     heroLead:
       "Sculpt files grow into hundreds of subtools with unpredictable polycounts. Agents get an honest inventory and explicit resolution targets, so remeshing is a decision rather than a gamble.",
     specs: [
-      { label: "Host software", value: "ZBrush 2024, 2025 and newer (desktop)" },
-      { label: "Runtime", value: "ZScript bridge with a companion process for mesh statistics and baking" },
+      { label: "Host software", value: "ZBrush 2026.1+ (desktop) — the Python SDK bridge requires 2026.1 or newer" },
+      { label: "Runtime", value: "Python SDK bridge (ZBrush 2026.1+) with a visual companion app" },
       { label: "Transport", value: "stdio (local) and streamable HTTP (studio)" },
       { label: "Install", value: "ZStartup script + visual companion (planned)" },
       { label: "Exchange", value: "GoZ handoff to Maya, Blender, 3ds Max and ZBrush plugins" },

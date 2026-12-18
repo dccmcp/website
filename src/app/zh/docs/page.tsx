@@ -40,15 +40,15 @@ const toc = [
 ];
 
 const installMatrix = [
-  { software: "Blender", command: "blender --command extension install dccmcp_blender", server: "npx dccmcp-blender serve" },
-  { software: "Maya", command: "在 MAYA_MODULE_PATH 放置 Maya module (mod)", server: "npx dccmcp-maya serve" },
-  { software: "Houdini", command: "在 HOUDINI_PACKAGE_PATH 放置 Houdini package", server: "npx dccmcp-houdini serve" },
-  { software: "3ds Max", command: "3dsmaxbatch -U dccmcp-3dsmax.mzp", server: "npx dccmcp-3dsmax serve" },
-  { software: "Rhino", command: "yak install dccmcp-rhino", server: "npx dccmcp-rhino serve" },
-  { software: "ZBrush", command: "把 ZScript 放进 ZStartup 目录", server: "npx dccmcp-zbrush serve" },
-  { software: "Photoshop", command: "uxp install ./dccmcp-photoshop.ccx", server: "npx dccmcp-photoshop serve" },
-  { software: "FreeCAD", command: "插件管理器 → DCCMCP Workbench", server: "npx dccmcp-freecad serve" },
-  { software: "QGIS", command: "插件 → 管理与安装插件 → DCCMCP", server: "npx dccmcp-qgis serve" },
+  { software: "Blender", command: "blender --command extension install dccmcp_blender", server: "图形化伴随应用 — 预订开放中（在对应软件页预订）" },
+  { software: "Maya", command: "在 MAYA_MODULE_PATH 放置 Maya module (mod)", server: "图形化伴随应用 — 预订开放中（在对应软件页预订）" },
+  { software: "Houdini", command: "在 HOUDINI_PACKAGE_PATH 放置 Houdini package", server: "图形化伴随应用 — 预订开放中（在对应软件页预订）" },
+  { software: "3ds Max", command: "3dsmaxbatch -U dccmcp-3dsmax.mzp", server: "图形化伴随应用 — 预订开放中（在对应软件页预订）" },
+  { software: "Rhino", command: "yak install dccmcp-rhino", server: "图形化伴随应用 — 预订开放中（在对应软件页预订）" },
+  { software: "ZBrush", command: "把 ZScript 放进 ZStartup 目录", server: "图形化伴随应用 — 预订开放中（在对应软件页预订）" },
+  { software: "Photoshop", command: "uxp install ./dccmcp-photoshop.ccx", server: "图形化伴随应用 — 预订开放中（在对应软件页预订）" },
+  { software: "FreeCAD", command: "插件管理器 → DCCMCP Workbench", server: "图形化伴随应用 — 预订开放中（在对应软件页预订）" },
+  { software: "QGIS", command: "插件 → 管理与安装插件 → DCCMCP", server: "图形化伴随应用 — 预订开放中（在对应软件页预订）" },
 ];
 
 const changelog = [
@@ -182,7 +182,7 @@ export default function ChineseDocsPage() {
                 选一个集成，装好原生插件，启动 MCP Server，再注册到你的客户端。下面以 Blender 为例，其他软件的形态完全一致。
               </p>
               <CodeBlock label="1 — 安装宿主插件">{`blender --command extension install dccmcp_blender`}</CodeBlock>
-              <CodeBlock label="2 — 启动 MCP Server">{`npx dccmcp-blender@latest serve --port 7331`}</CodeBlock>
+              <CodeBlock label="2 — 启动 MCP Server">{`图形化伴随应用 — 预订开放中（在对应软件页预订）`}</CodeBlock>
               <CodeBlock label="3 — 注册到你的 Agent">{`{
   "mcpServers": {
     "blender": {

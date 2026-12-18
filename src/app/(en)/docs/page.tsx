@@ -37,15 +37,15 @@ const toc = [
 ];
 
 const installMatrix = [
-  { software: "Blender", command: "blender --command extension install dccmcp_blender", server: "npx dccmcp-blender serve" },
-  { software: "Maya", command: "Maya module (mod) in MAYA_MODULE_PATH", server: "npx dccmcp-maya serve" },
-  { software: "Houdini", command: "Houdini package in HOUDINI_PACKAGE_PATH", server: "npx dccmcp-houdini serve" },
-  { software: "3ds Max", command: "3dsmaxbatch -U dccmcp-3dsmax.mzp", server: "npx dccmcp-3dsmax serve" },
-  { software: "Rhino", command: "yak install dccmcp-rhino", server: "npx dccmcp-rhino serve" },
-  { software: "ZBrush", command: "ZScript dropped into ZStartup", server: "npx dccmcp-zbrush serve" },
-  { software: "Photoshop", command: "uxp install ./dccmcp-photoshop.ccx", server: "npx dccmcp-photoshop serve" },
-  { software: "FreeCAD", command: "Addon Manager → DCCMCP Workbench", server: "npx dccmcp-freecad serve" },
-  { software: "QGIS", command: "Plugins → Manage and Install → DCCMCP", server: "npx dccmcp-qgis serve" },
+  { software: "Blender", command: "blender --command extension install dccmcp_blender", server: "Visual companion — early access (reserve on the integration page)" },
+  { software: "Maya", command: "Maya module (mod) in MAYA_MODULE_PATH", server: "Visual companion — early access (reserve on the integration page)" },
+  { software: "Houdini", command: "Houdini package in HOUDINI_PACKAGE_PATH", server: "Visual companion — early access (reserve on the integration page)" },
+  { software: "3ds Max", command: "3dsmaxbatch -U dccmcp-3dsmax.mzp", server: "Visual companion — early access (reserve on the integration page)" },
+  { software: "Rhino", command: "yak install dccmcp-rhino", server: "Visual companion — early access (reserve on the integration page)" },
+  { software: "ZBrush", command: "ZScript dropped into ZStartup", server: "Visual companion — early access (reserve on the integration page)" },
+  { software: "Photoshop", command: "uxp install ./dccmcp-photoshop.ccx", server: "Visual companion — early access (reserve on the integration page)" },
+  { software: "FreeCAD", command: "Addon Manager → DCCMCP Workbench", server: "Visual companion — early access (reserve on the integration page)" },
+  { software: "QGIS", command: "Plugins → Manage and Install → DCCMCP", server: "Visual companion — early access (reserve on the integration page)" },
 ];
 
 const changelog = [
@@ -182,7 +182,7 @@ export default function DocsPage() {
                 with your client. This example uses Blender; the shape is identical everywhere.
               </p>
               <CodeBlock label="1 — install the host plugin">{`blender --command extension install dccmcp_blender`}</CodeBlock>
-              <CodeBlock label="2 — start the MCP server">{`npx dccmcp-blender@latest serve --port 7331`}</CodeBlock>
+              <CodeBlock label="2 — start the MCP server">{`Visual companion — early access (reserve on the integration page)`}</CodeBlock>
               <CodeBlock label="3 — register with your agent">{`{
   "mcpServers": {
     "blender": {

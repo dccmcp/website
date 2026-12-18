@@ -7,9 +7,9 @@ const steps = [
   {
     icon: DownloadSimple,
     step: "01",
-    title: "Install the MCP server",
-    body: "Add the integration for your host application — Blender addon, Rhino Yak package, FreeCAD workbench or QGIS plugin.",
-    code: "npx dccmcp-blender@latest serve",
+    title: "Install the visual companion",
+    body: "One graphical installer connects your agent to your host application — no GitHub, no terminal, no JSON config. The visual companion is in early access; reserve a spot on the integration page for your software.",
+    code: "Reserve early access — no terminal needed",
   },
   {
     icon: Plugs,
